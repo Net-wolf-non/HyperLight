@@ -15,6 +15,9 @@ captures/
 *.aab
 *.apk
 output-metadata.json
+# Patched release artifacts are committed intentionally
+!dist/
+!dist/*.apk
 
 # IntelliJ
 *.iml

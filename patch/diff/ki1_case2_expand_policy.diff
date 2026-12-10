@@ -1,0 +1,38 @@
+--- orig_dec2/smali/ki1.smali	2026-12-09 23:11:03.828112265 +0800
++++ apktool_out/smali/ki1.smali	2026-12-09 23:09:05.613206361 +0800
+@@ -515,12 +515,35 @@
+     return-void
+ 
+     :pswitch_11
++    iget-object v0, p1, Ln83;->a:Lio/github/libxposed/api/XposedInterface$Chain;
++
++    invoke-interface {v0}, Lio/github/libxposed/api/XposedInterface$Chain;->getThisObject()Ljava/lang/Object;
++
++    move-result-object v0
++
++    invoke-static {v0}, Lcom/kiminonawa/HyperLight/patch/ExpandPolicy;->shouldForceExpand(Ljava/lang/Object;)Z
++
++    move-result v1
++
++    if-eqz v1, :cond_autoexpand_original
++
+     sget-object p0, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
+ 
+     invoke-virtual {p1, p0}, Ln83;->e(Ljava/lang/Object;)V
+ 
+     return-void
+ 
++    :cond_autoexpand_original
++    iget-object v0, p1, Ln83;->a:Lio/github/libxposed/api/XposedInterface$Chain;
++
++    invoke-interface {v0}, Lio/github/libxposed/api/XposedInterface$Chain;->proceed()Ljava/lang/Object;
++
++    move-result-object v0
++
++    invoke-virtual {p1, v0}, Ln83;->e(Ljava/lang/Object;)V
++
++    return-void
++
+     :pswitch_12
+     :try_start_6
+     iget-object p0, p1, Ln83;->a:Lio/github/libxposed/api/XposedInterface$Chain;
